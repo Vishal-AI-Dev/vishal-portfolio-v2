@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Core palette — permanently dark */
+  --bg: #080808;
+  --color-bg: #080808;
+  --color-surface: #111111;
+  --color-border: #1A1A1A;
+  --text: #EDEDED;
+  --color-text-primary: #EDEDED;
+  --muted: #888888;
+  --color-text-secondary: #888888;
+  --muted-2: #555555;
+  --accent: #C8FF00;
+  --color-accent: #C8FF00;
+  --color-tag-bg: #111111;
+  --color-tag-text: #888888;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: #080808 !important;
+  color: #ededed;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide default cursor — custom cursor takes over */
+* {
+  cursor: none !important;
+}
+
+/* Restore default cursor on touch devices */
+@media (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+::selection {
+  background: rgba(200, 255, 0, 0.25);
+  color: #ededed;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #252525;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Detail panel link chips hover */
+.detail-link {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.detail-link:hover {
+  color: var(--accent);
+}
+
+/* Experience toggle button chevron hover */
+.exp-toggle-btn .exp-chevron {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.exp-toggle-btn:hover .exp-chevron {
+  color: var(--accent);
 }
